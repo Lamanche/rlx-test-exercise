@@ -97,3 +97,9 @@ _The tests for the bingo placeholder were removed._
 _The first draft of the notes in `README.md` was about 1,780 words. The edits were a line on my own review and a clearer label for the AI accessibility review._
 
 > Make the README edits, cut to 600 words, then commit chunk 5
+
+### 15. Visual polish
+
+_With about 40 minutes left, the AI proposed four CSS-only changes: shadows on the card and the chat panel, a brand mark in the header, solid own-message bubbles, and a larger bingo card on wide screens._
+
+> Go

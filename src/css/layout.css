@@ -22,7 +22,20 @@
 }
 
 .appHeader__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   font-size: var(--font-size-lg);
+}
+
+.appHeader__title::before {
+  content: "";
+  flex: none;
+  inline-size: var(--brand-mark-size);
+  block-size: var(--brand-mark-size);
+  border: var(--space-2) solid var(--color-accent);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
 }
 
 .appMain {

@@ -1,4 +1,6 @@
 .bingo {
+  --number-size: var(--card-number-size);
+
   display: grid;
   gap: var(--space-4);
   justify-items: center;
@@ -24,6 +26,7 @@
 .bingo__calledList {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
   gap: var(--space-2);
 }
@@ -31,8 +34,8 @@
 .bingo__ball {
   display: grid;
   place-items: center;
-  inline-size: 3rem;
-  block-size: 3rem;
+  inline-size: var(--ball-size);
+  block-size: var(--ball-size);
   border: 2px solid var(--color-accent);
   border-radius: var(--radius-full);
   background: var(--color-surface);
@@ -41,17 +44,21 @@
 }
 
 .bingo__ball:first-child {
+  inline-size: var(--ball-size-latest);
+  block-size: var(--ball-size-latest);
   background: var(--color-accent);
   color: var(--color-on-accent);
+  font-size: var(--font-size-md);
 }
 
 .bingoCard {
   inline-size: 100%;
   padding: var(--space-2);
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border-spacing: var(--space-1);
   background: var(--color-surface);
+  box-shadow: var(--shadow-surface);
   table-layout: fixed;
 }
 
@@ -72,12 +79,29 @@
 .bingoCard__number {
   display: inline-grid;
   place-items: center;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
+  inline-size: var(--number-size);
+  block-size: var(--number-size);
   border-radius: var(--radius-full);
 }
 
 .bingoCard__cell--marked .bingoCard__number {
   background: var(--color-accent);
   color: var(--color-on-accent);
+}
+
+@media (width >= 48rem) {
+  .bingo {
+    --number-size: var(--card-number-size-wide);
+
+    max-inline-size: var(--card-max-width-wide);
+  }
+
+  .bingoCard {
+    padding: var(--space-3);
+    border-spacing: var(--space-2);
+  }
+
+  .bingoCard__cell {
+    padding-block: var(--space-3);
+  }
 }

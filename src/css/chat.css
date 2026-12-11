@@ -7,8 +7,9 @@
   block-size: var(--chat-height-narrow);
   margin: 0 var(--space-4) var(--space-4);
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: var(--color-surface);
+  box-shadow: var(--shadow-surface);
   transition:
     opacity var(--motion-panel) var(--ease),
     translate var(--motion-panel) var(--ease),
@@ -147,18 +148,26 @@
   max-inline-size: 85%;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);
+  border-end-start-radius: var(--radius-sm);
   background: var(--color-surface-muted);
 }
 
 .message--own {
   justify-self: end;
-  background: var(--color-accent-soft);
+  border-end-start-radius: var(--radius-md);
+  border-end-end-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .message__author {
   color: var(--color-text-muted);
   font-size: 0.8em;
   font-weight: 700;
+}
+
+.message--own .message__author {
+  color: inherit;
 }
 
 .message__text {
