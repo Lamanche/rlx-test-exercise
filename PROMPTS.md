@@ -115,3 +115,15 @@ _The tests that only checked static sample data were removed, and the layout now
 _Sent while prompt 16 was being worked on. The smooth page scroll added for prompt 16 already covers it, so no further change was needed._
 
 > when the chat opens on mobile, scroll to it smoothly
+
+### 18. Open decisions
+
+_Written up in `OPEN_DECISIONS.md`._
+
+> For the last 5 minutes we have left, let's log the open decisions in an appropriate file, what we would have done if we had more time. First thing is that we should have tested on an actual mobile and decide where the focus should land in the chat window when it opens. Does the mobile keyboard interrupt the view somehow for the user when focus lands on the text field, or would it be better to focus the chat window in general? Second thing, while changing the tabs, it's generally not a good practice to switch tab panel automatically when changing the tabs with arrow keys, but in this context it might be okay. This would need a bit more research and user testing. Third, Should the chat messages window be focusable when there is no scroll available as an extra tab stop?
+
+### 19. Known issue
+
+_Reproduced in the browser and added to `OPEN_DECISIONS.md`. Not fixed._
+
+> One more thing that could be improved on smaller screens when user changes the font size in the browser settings. There's currently a slight text overflow that could be improved.

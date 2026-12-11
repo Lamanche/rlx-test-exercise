@@ -93,6 +93,7 @@ Screen-reader output (none was available, so announcements were judged from the 
 - Test with NVDA and VoiceOver.
 - Browser-level tests (Playwright and an axe scan) for layout, animation and focus visibility.
 - Add linter and formatter configs; the code uses Prettier defaults, which differ from the starter's style.
+- Settle the three choices in `OPEN_DECISIONS.md`: where focus lands on a phone, how the tabs activate, and whether the message list should always be a tab stop. The same file describes a known overflow at large browser font sizes on small screens.
 
 ## AI usage
 
