@@ -103,3 +103,15 @@ _The first draft of the notes in `README.md` was about 1,780 words. The edits we
 _With about 40 minutes left, the AI proposed four CSS-only changes: shadows on the card and the chat panel, a brand mark in the header, solid own-message bubbles, and a larger bingo card on wide screens._
 
 > Go
+
+### 16. Final review
+
+_The tests that only checked static sample data were removed, and the layout now animates when the chat opens and closes._
+
+> Commit the current changes. We have about 15min left. Functionally everything seems as it should be and code seems mostly clean. But i see some unnecessary tests, like "shows the given sample messages". We dont need to test dummy data. Only that actual user interactions required in the task work. Besides that from the overall smoothness, the chat window appears smoothly but the bingo game shifts instantly. can we make the whole experience smoother on both desktop and mobile?
+
+### 17. Mobile scroll
+
+_Sent while prompt 16 was being worked on. The smooth page scroll added for prompt 16 already covers it, so no further change was needed._
+
+> when the chat opens on mobile, scroll to it smoothly

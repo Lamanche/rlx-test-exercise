@@ -64,7 +64,7 @@ A bingo page with a static card standing in for the game, and a chat panel opene
 - **State is retained after closing.** The panel is hidden, not destroyed, so messages, a half-typed draft, the font size and the selected tab survive. Closing the chat to look at the card should cost nothing. A reload resets it.
 - **The chat starts closed, and opening it focuses the message field.** Closing, by button or Escape, returns focus to the Chat button. Focusing the panel instead would keep the on-screen keyboard closed on phones; that needs user testing.
 - **One CSS grid, and the page scrolls at every width.** Narrow screens stack the game and the chat; from 48rem the chat is a sticky right-hand column. A bottom sheet was dropped as too complex.
-- **The panel animation is CSS only.** JavaScript flips `hidden` synchronously, so state cannot get stuck and the tests do not depend on timing. Trade-off: on wide screens the game snaps to its new width.
+- **The panel animation is CSS only.** JavaScript flips `hidden` synchronously, so state cannot get stuck and the tests do not depend on timing. On wide screens the chat column animates as well, so the game glides aside.
 - **State lives in DOM attributes** (`hidden`, `aria-expanded`, `aria-pressed`, `aria-selected`) and the CSS reads them, so the visuals cannot drift from what assistive technology is told.
 - **A whitespace-only message is silently ignored** and Send stays enabled, because a disabled button is skipped by the keyboard and explains nothing.
 - **The tab is labelled "Players"**, not "Player", because it shows a list.
@@ -78,8 +78,8 @@ A bingo page with a static card standing in for the game, and a chat panel opene
 
 ## What was verified
 
-- **73 unit tests** cover sending by click and by Enter, the whitespace rule, open, close and reopen, the focus hand-off, Escape, state retention, font size and tab keyboard behaviour.
-- **Deliberate breaks.** To check that the tests can fail, 37 one-line breaks were applied to the source one at a time. All are caught.
+- **66 unit tests** cover sending by click and by Enter, the whitespace rule, open, close and reopen, the focus hand-off, Escape, state retention, font size and tab keyboard behaviour.
+- **Deliberate breaks.** Before the suite was trimmed to interaction tests, 37 one-line breaks were applied to the source one at a time to check that the tests can fail. All were caught.
 - **Browser (Chromium)** at 320, 375 and 1024px: no horizontal overflow, both layouts, the animation, and a keyboard-only run.
 - **A separate AI accessibility review** against WCAG 2.2 AA: no blockers, three findings fixed.
 - **Manual testing** found what jsdom cannot see: the list lost the newest message when the font size or viewport changed, and the focus ring jittered. Both were fixed in CSS.
