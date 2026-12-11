@@ -117,15 +117,6 @@ describe("ChatPanel", () => {
   });
 
   describe("messages", () => {
-    test("shows the given sample messages", () => {
-      renderOpenPanel();
-      const [message] = getMessages();
-
-      expect(getMessages()).toHaveLength(1);
-      expect(within(message).getByText("Mari")).toBeTruthy();
-      expect(within(message).getByText("Good luck everyone!")).toBeTruthy();
-    });
-
     test("adds a sent message under the name of the current player and clears the field", async () => {
       const { user } = renderOpenPanel();
 

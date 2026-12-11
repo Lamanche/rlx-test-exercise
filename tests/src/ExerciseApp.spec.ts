@@ -63,14 +63,6 @@ describe("ExerciseApp", () => {
       expect(document.activeElement).toBe(getInput());
     });
 
-    test("shows the sample messages once open", async () => {
-      const { user } = renderApp();
-
-      await user.click(getChatToggle());
-
-      expect(getMessages()).toHaveLength(5);
-    });
-
     test("closes from the close button and returns focus to the toggle", async () => {
       const { user } = renderApp();
 

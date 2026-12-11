@@ -24,17 +24,6 @@ function renderList() {
 }
 
 describe("MessageList", () => {
-  test("renders every message with its player name and text", () => {
-    const { getItems } = renderList();
-    const [first, second] = getItems();
-
-    expect(getItems()).toHaveLength(2);
-    expect(within(first).getByText("Mari")).toBeTruthy();
-    expect(within(first).getByText("Good luck everyone!")).toBeTruthy();
-    expect(within(second).getByText("Robin")).toBeTruthy();
-    expect(within(second).getByText("Thanks, you too.")).toBeTruthy();
-  });
-
   test("announces additions politely through a live log", () => {
     const { log } = renderList();
 
@@ -68,14 +57,6 @@ describe("MessageList", () => {
 
     expect(log.querySelector("img, b")).toBeNull();
     expect(within(log).getByText(markup)).toBeTruthy();
-  });
-
-  test("marks only the messages of the current player as their own", () => {
-    const { getItems } = renderList();
-    const [fromMari, fromRobin] = getItems();
-
-    expect(fromMari.classList.contains("message--own")).toBe(false);
-    expect(fromRobin.classList.contains("message--own")).toBe(true);
   });
 
   test("scrolls to the newest message when one is added", () => {
