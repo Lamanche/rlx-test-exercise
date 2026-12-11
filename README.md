@@ -46,3 +46,56 @@ Submit the project source and lockfile, excluding `node_modules` and build outpu
 We will consider correctness, structure and TypeScript usage, CSS and responsive behavior, accessibility, and how you verify your work. We value clear reasoning and appropriate trade-offs over feature count.
 
 In the follow-up interview, be ready to walk through your solution, discuss your decisions and testing, and explain how you evaluated any AI-generated suggestions.
+
+---
+
+# Submission notes
+
+## Run
+
+Unchanged: `npm ci`, then `npm run dev`, `npm test` and `npm run build`.
+
+## What is here
+
+A bingo page with a static card standing in for the game, and a chat panel opened from the **Chat** button in the header. The panel has a close button, a font-size toggle, and the optional **Chat** and **Players** tabs.
+
+## Key decisions and trade-offs
+
+- **State is retained after closing.** The panel is hidden, not destroyed, so messages, a half-typed draft, the font size and the selected tab survive. Closing the chat to look at the card should cost nothing. A reload resets it.
+- **The chat starts closed, and opening it focuses the message field.** Closing, by button or Escape, returns focus to the Chat button. Focusing the panel instead would keep the on-screen keyboard closed on phones; that needs user testing.
+- **One CSS grid, and the page scrolls at every width.** Narrow screens stack the game and the chat; from 48rem the chat is a sticky right-hand column. A bottom sheet was dropped as too complex.
+- **The panel animation is CSS only.** JavaScript flips `hidden` synchronously, so state cannot get stuck and the tests do not depend on timing. Trade-off: on wide screens the game snaps to its new width.
+- **State lives in DOM attributes** (`hidden`, `aria-expanded`, `aria-pressed`, `aria-selected`) and the CSS reads them, so the visuals cannot drift from what assistive technology is told.
+- **A whitespace-only message is silently ignored** and Send stays enabled, because a disabled button is skipped by the keyboard and explains nothing.
+- **The tab is labelled "Players"**, not "Player", because it shows a list.
+- **Two dev dependencies were added** for the tests: `@testing-library/dom` and `@testing-library/user-event`.
+
+## Accessibility
+
+- Skip link, `header`, `main` and a labelled `aside`. The message list is a focusable `role="log"` with `aria-live="polite"`.
+- Tabs follow the ARIA Authoring Practices pattern: roving tabindex, arrow keys with wrap, Home and End.
+- Nothing relies on colour alone, controls are at least 44px, contrast was computed for every colour pair, and `prefers-reduced-motion` sets every duration to `0s`.
+
+## What was verified
+
+- **73 unit tests** cover sending by click and by Enter, the whitespace rule, open, close and reopen, the focus hand-off, Escape, state retention, font size and tab keyboard behaviour.
+- **Deliberate breaks.** To check that the tests can fail, 37 one-line breaks were applied to the source one at a time. All are caught.
+- **Browser (Chromium)** at 320, 375 and 1024px: no horizontal overflow, both layouts, the animation, and a keyboard-only run.
+- **A separate AI accessibility review** against WCAG 2.2 AA: no blockers, three findings fixed.
+- **Manual testing** found what jsdom cannot see: the list lost the newest message when the font size or viewport changed, and the focus ring jittered. Both were fixed in CSS.
+
+## Not verified
+
+Screen-reader output (none was available, so announcements were judged from the code), reduced motion through the OS setting, and Windows contrast themes.
+
+## With more time
+
+- Test with NVDA and VoiceOver.
+- Browser-level tests (Playwright and an axe scan) for layout, animation and focus visibility.
+- Add linter and formatter configs; the code uses Prettier defaults, which differ from the starter's style.
+
+## AI usage
+
+The work was done with Claude Code. `PROMPTS.md` holds the prompts in order, and `PLAN.md` is the plan agreed before any code was written.
+
+The AI wrote the code, the tests and the first draft of these notes. Its output was checked in the ways listed above, including a separate AI accessibility review whose findings changed the layout. I tested the result by hand in the browser, which surfaced the scroll, focus-ring and close-button issues (prompts 9 and 10), and reviewed the diff commit by commit before approving each one.
