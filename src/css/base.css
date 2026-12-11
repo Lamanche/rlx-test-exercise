@@ -9,6 +9,13 @@
   display: none !important;
 }
 
+/* Opening and closing the chat moves focus, and with it the scroll position; the page glides there. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   margin: 0;
   background: var(--color-page);

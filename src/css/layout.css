@@ -44,11 +44,22 @@
 }
 
 @media (width >= 48rem) {
+  /*
+   * The chat column has an explicit width so it can animate between open and closed, which moves
+   * the game smoothly. The closing panel keeps its width while its column shrinks; clip stops it
+   * from widening the page meanwhile.
+   */
   .exerciseApp {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) var(--chat-column);
     grid-template-areas:
       "header header"
       "game chat";
+    overflow-x: clip;
+    transition: grid-template-columns var(--motion-panel) var(--ease);
+  }
+
+  .exerciseApp:has(.chatPanel[hidden]) {
+    --chat-column: 0px;
   }
 
   .appMain {

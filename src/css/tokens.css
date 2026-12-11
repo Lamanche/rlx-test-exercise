@@ -49,6 +49,7 @@
   --ball-size: 3rem;
   --ball-size-latest: 3.5rem;
   --chat-width: 22rem;
+  --chat-column: calc(var(--chat-width) + var(--space-6));
   /* The 20rem floor keeps the message list usable on short viewports and at high zoom. */
   --chat-height-narrow: clamp(20rem, 70dvh, 28rem);
   --chat-height-wide: clamp(
