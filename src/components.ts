@@ -1,1 +1,1 @@
-export * from './ExerciseApp';
+export * from "./ExerciseApp";
