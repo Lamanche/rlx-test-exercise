@@ -1,12 +1,5 @@
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: sans-serif;
-}
-
-#app {
-  padding: 1rem;
-}
+@import "./tokens.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./bingo.css";
+@import "./chat.css";

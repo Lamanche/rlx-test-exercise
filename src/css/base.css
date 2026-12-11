@@ -1,0 +1,167 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Components set their own display value, which would otherwise override the hidden attribute. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height);
+}
+
+h1,
+h2,
+p,
+ol,
+ul {
+  margin: 0;
+}
+
+/* Safari drops list semantics when list-style is none, so these lists also carry role="list". */
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* One transition definition shared by everything the user can interact with. */
+:where(a, button, input, [tabindex]) {
+  transition:
+    background-color var(--motion-fast) var(--ease),
+    border-color var(--motion-fast) var(--ease),
+    color var(--motion-fast) var(--ease),
+    outline-color var(--motion-fast) var(--ease),
+    scale var(--motion-fast) var(--ease),
+    translate var(--motion-fast) var(--ease);
+}
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-accent);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/*
+ * The focus ring fades in and out: an unfocused control keeps a transparent ring in the same
+ * place, so only the colour changes and nothing moves. Skipped in forced-colors mode, where a
+ * transparent outline would be painted on every control.
+ */
+@media (forced-colors: none) {
+  :where(a, button, input, [tabindex]):not(:focus-visible) {
+    outline: var(--focus-ring-width) solid transparent;
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skipLink {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: 1;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+  translate: 0 -200%;
+}
+
+.skipLink:focus {
+  translate: 0 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-inline-size: var(--control-size);
+  min-block-size: var(--control-size);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--color-text);
+  background: var(--color-surface-muted);
+}
+
+.button:active {
+  scale: 0.96;
+}
+
+.button[aria-pressed="true"],
+.button[aria-expanded="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}
+
+/* The check mark makes the pressed state visible without relying on colour; the empty alt text keeps it silent. */
+.button[aria-pressed="true"]::before {
+  content: "✓" / "";
+}
+
+.button--primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.button--primary:hover {
+  border-color: var(--color-accent-strong);
+  background: var(--color-accent-strong);
+}
+
+.button--icon {
+  padding: 0;
+}
+
+/*
+ * The cross is drawn, not typed: a "×" character sits wherever the font puts it, which is not the
+ * centre of the button. Borders are used for the strokes because they stay visible in
+ * forced-colors mode, where backgrounds are removed.
+ */
+.closeIcon {
+  position: relative;
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+}
+
+.closeIcon::before,
+.closeIcon::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: 0;
+  border-block-start: 2px solid currentColor;
+  translate: 0 -50%;
+  rotate: 45deg;
+}
+
+.closeIcon::after {
+  rotate: -45deg;
+}
